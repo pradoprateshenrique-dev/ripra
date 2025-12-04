@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RIPRA Store — Ganhe Dinheiro com Afiliados</title>
+<style>
+ body{margin:0;background:#0d0d0d;font-family:Arial;color:white}
+ header{padding:20px;text-align:center;background:#111;border-bottom:2px solid #ff0000;
+        font-size:2em;font-weight:bold;letter-spacing:3px;text-shadow:0 0 10px #ff0000}
+ .container{max-width:900px;margin:auto;padding:20px}
+ .product{
+   background:#131313;border:1px solid #ff000044;padding:15px;
+   border-radius:10px;margin-bottom:20px;box-shadow:0 0 15px #ff000033;
+ }
+ .product img{width:100%;border-radius:10px}
+ .product h2{margin:10px 0;color:#ff4444;text-shadow:0 0 10px #ff0000}
+ .btn{display:block;width:100%;padding:12px;margin-top:15px;border:none;
+      background:#ff0000;border-radius:8px;color:white;font-weight:bold;
+      cursor:pointer;box-shadow:0 0 10px #ff0000}
+ .btn:hover{background:#cc0000;transform:scale(1.03)}
+ .footer{text-align:center;color:#aaa;margin-top:40px;padding:20px;border-top:1px solid #333}
+ .modal {display:none;position:fixed;z-index:1;left:0;top:0;width:100%;height:100%;overflow:auto;background-color:rgba(0,0,0,0.8);}
+ .modal-content {background:#1a1a1a;margin:15% auto;padding:20px;border:2px solid #ff0000;border-radius:12px;width:80%;max-width:600px;color:white;}
+ .close {color:#ff4444;float:right;font-size:28px;font-weight:bold;cursor:pointer;}
+ .close:hover {color:#ff0000;}
+ .dashboard-section {margin:20px 0;}
+ .dashboard-section h3 {color:#ff4444;}
+ .sales-list {list-style:none;padding:0;}
+ .sales-list li {background:#222;padding:10px;margin:5px 0;border-radius:8px;}
+</style>
+</head>
+<body>
+<header>RIPRA STORE</header>
+
+<div id="secretAccess" style="display:none;text-align:center;margin:20px 0;">
+  <input id="ownerCode" placeholder="Digite o código" style="padding:10px;width:250px;border-radius:8px;border:1px solid #ff4444;background:#1a0000;color:#ffdddd;text-align:center;">
+  <button id="unlockOwner" style="margin-top:10px;padding:10px 20px;background:#ff0000;border:none;border-radius:8px;color:white;font-weight:bold;cursor:pointer;">Liberar</button>
+</div>
+
+<div id="ownerDashboard" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 style="color:#ff4444;text-align:center;">Dashboard do Dono 🛠️</h2>
+    <div class="dashboard-section">
+      <h3>Valor Arrecadado</h3>
+      <p id="totalRevenue" style="font-size:1.5em;color:#ffcccc;">Calculando...</p>
+      <p style="color:#bbb;">Preços: Ebook R$ 11,99 | Mini Curso R$ 29,99 | Pack de Ferramentas R$ 59,99</p>
+    </div>
+    <div class="dashboard-section">
+      <h3>Histórico de Vendas</h3>
+      <ul id="salesHistory" class="sales-list"></ul>
+    </div>
+    <button id="clearHistoryBtn" style="width:100%;padding:12px;margin-top:20px;border:none;background:#222;color:#ff8888;font-weight:bold;border-radius:8px;cursor:pointer;">Limpar Histórico</button>
+  </div>
+</div>
+
+<nav style="background:#1a1a1a;padding:15px;text-align:center;border-bottom:2px solid #ff000033;">
+  <a href="#" style="margin:0 15px;color:#ff4d4d;font-weight:bold;text-decoration:none;">Achadinhos</a>
+</nav>
+
+<div class="container">
+  <h2 style="color:#ff4444;text-shadow:0 0 10px #ff0000;margin-bottom:20px;text-align:center;">Achadinhos Gratuitos 💸</h2>
+  <p style="text-align:center;color:#ddd;font-size:1.1em">Produtos digitais com seu link de afiliado — cada venda gera comissão para você.</p>
+
+  <!-- PRODUTO 1 -->
+  <div class="product">
+    <img src="https://via.placeholder.com/900x400/ff0000/ffffff?text=Ebook+de+Exemplo" alt="Produto">
+    <h2>Ebook: Aprenda a Ganhar Dinheiro Online</h2>
+    <p>Guia completo para iniciantes aprenderem a lucrar usando apenas o celular.</p>
+    <button class="btn" data-product="Ebook: Aprenda a Ganhar Dinheiro Online" data-desc="Guia completo para iniciantes aprenderem a lucrar usando apenas o celular." data-price="11.99">Comprar Agora</button>
+  </div>
+
+  <!-- PRODUTO 2 -->
+  <div class="product">
+    <img src="https://via.placeholder.com/900x400/990000/ffffff?text=Curso+Online" alt="Produto">
+    <h2>Mini Curso: Criando Sites que Dão Lucro</h2>
+    <p>Aprenda a criar páginas de vendas, SEO, tráfego e conversão.</p>
+    <button class="btn" data-product="Mini Curso: Criando Sites que Dão Lucro" data-desc="Aprenda a criar páginas de vendas, SEO, tráfego e conversão." data-price="29.99">Comprar</button>
+  </div>
+
+  <!-- PRODUTO 3 -->
+  <div class="product">
+    <img src="https://via.placeholder.com/900x400/330000/ffffff?text=Ferramenta+Digital" alt="Produto">
+    <h2>Pack de Ferramentas Online</h2>
+    <p>Templates, capas, banners e utilitários para criadores de conteúdo.</p>
+    <button class="btn" data-product="Pack de Ferramentas Online" data-desc="Templates, capas, banners e utilitários para criadores de conteúdo." data-price="59.99">Comprar</button>
+  </div>
+
+  <hr style="margin:40px 0;border:0;border-top:1px solid #ff000033;">
+</div>
+
+<div class="footer">RIPRA © Todos os direitos reservados</div>
+
+<script>
+// --- SISTEMA DE 5 CLIQUES NA LOGO ---
+let clickCount = 0;
+const logo = document.querySelector('header');
+const secretBox = document.getElementById('secretAccess');
+logo.addEventListener('click', ()=>{
+  clickCount++;
+  if(clickCount >= 5) secretBox.style.display = 'block';
+});
+
+// --- CÓDIGO MESTRE ---
+const MASTER_CODE = "RIPRA-MASTER-9999";
+function unlockOwnerAccess(){
+  const code = document.getElementById('ownerCode').value.trim();
+  if(code === MASTER_CODE){
+    localStorage.setItem('ripra_owner','true');
+    openDashboard();
+  } else alert('Código incorreto.');
+}
+document.getElementById('unlockOwner').addEventListener('click', unlockOwnerAccess);
+
+// --- DASHBOARD ---
+function openDashboard(){document.getElementById('ownerDashboard').style.display='block';loadDashboardData();}
+function closeDashboard(){document.getElementById('ownerDashboard').style.display='none';}
+document.querySelector('.close').addEventListener('click',closeDashboard);
+window.addEventListener('click', e=>{if(e.target===document.getElementById('ownerDashboard')) closeDashboard();});
+
+function loadDashboardData(){
+  const sales=JSON.parse(localStorage.getItem('ripra_sales')||'[]');
+  const salesList=document.getElementById('salesHistory');
+  salesList.innerHTML='';
+  let total=0;
+  sales.forEach(sale=>{
+    const li=document.createElement('li');
+    li.textContent=`${sale.product} - ${sale.date} - R$ ${sale.price}`;
+    salesList.appendChild(li);
+    total+=parseFloat(sale.price);
+  });
+  document.getElementById('totalRevenue').textContent=`R$ ${total.toFixed(2)}`;
+}
+document.getElementById('clearHistoryBtn').addEventListener('click',()=>{
+  if(confirm('Tem certeza que deseja limpar o histórico de vendas?')){
+    localStorage.removeItem('ripra_sales');
+    loadDashboardData();
+  }
+});
+
+// --- REDIRECIONAR PARA WHATSAPP ---
+function redirectToWhatsApp(productName, productDesc, price){
+  const mensagem=`Olá, desejo comprar o produto: ${productName}. Descrição: ${productDesc}. Valor pendente: R$ ${price}. Por favor, confirme o pagamento.`;
+  const whatsappUrl=`https://wa.me/5517981800566?text=${encodeURIComponent(mensagem)}`;
+  window.location.href=whatsappUrl;
+}
+
+// --- BOTÕES DE COMPRA ---
+document.querySelectorAll('.btn').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    const productName=this.getAttribute('data-product');
+    const productDesc=this.getAttribute('data-desc');
+    const price=this.getAttribute('data-price');
+
+    // Registrar venda
+    const sales=JSON.parse(localStorage.getItem('ripra_sales')||'[]');
+    sales.push({product:productName,date:new Date().toLocaleString(),price:price});
+    localStorage.setItem('ripra_sales',JSON.stringify(sales));
+
+    // Redirecionar WhatsApp
+    redirectToWhatsApp(productName,productDesc,price);
+  });
+});
+</script>
+</body>
+</html>
